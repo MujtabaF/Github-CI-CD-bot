@@ -8,7 +8,8 @@ type UpdateComment = Octokit['rest']['issues']['updateComment']
 export type GetPullRequest = Octokit['rest']['pulls']['get']
 export type ListFiles = Octokit['rest']['pulls']['listFiles']
 type ListJobs = Octokit['rest']['actions']['listJobsForWorkflowRun']
-
+type DownloadJobLogs =
+  Octokit['rest']['actions']['downloadJobLogsForWorkflowRun']
 // Let tests supply the combined results for listFiles or listComments.
 async function paginate<Params, Item>(
   endpoint: (params: Params) => Promise<{ data: Item[] }>,
@@ -28,7 +29,8 @@ export function createFakeOctokit() {
         listFiles: jest.fn<ListFiles>()
       },
       actions: {
-        listJobsForWorkflowRun: jest.fn<ListJobs>()
+        listJobsForWorkflowRun: jest.fn<ListJobs>(),
+        downloadJobLogsForWorkflowRun: jest.fn<DownloadJobLogs>()
       },
       issues: {
         listComments: jest.fn<ListComments>(),
