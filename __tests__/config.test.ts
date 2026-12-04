@@ -24,7 +24,10 @@ describe('config.ts', () => {
     expect(config.maxComments).toBe(5)
     expect(config.minConfidence).toBe(0.6)
     expect(config.ignorePaths).toEqual(['package-lock.json', 'dist/**'])
-    expect(config.model).toBe('')
+    expect(config.model).toBe('gemini-flash-lite-latest')
+    expect(config.baseUrl).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/openai/'
+    )
   })
 
   it('correctly parses custom valid inputs', () => {

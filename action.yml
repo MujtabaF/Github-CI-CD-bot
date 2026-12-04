@@ -62,7 +62,7 @@ inputs:
   model:
     description: Model name for the configured LLM provider
     required: false
-    default: ''
+    default: gemini-flash-lite-latest
 
 runs:
   using: node24
