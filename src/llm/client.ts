@@ -34,15 +34,20 @@ function isRetryableStatus(status: number): boolean {
 
 /**
  * Calls an OpenAI-compatible chat completions endpoint. Retries once on a
- * 429, a 5xx, or a timeout. Never throws: a down or rate-limited LLM must
- * never fail the bot's checks, so a terminal failure warns and returns null.
+ * 429, a 5xx, or a timeout. When the request still fails it logs a warning;
+ * completeJson() then returns null, while complete() throws so callers of the
+ * LLMClient interface can catch it and skip the LLM step.
  */
 export class HttpLLMClient implements LLMClient {
+  private readonly baseUrl: string
+
   constructor(
     private readonly apiKey: string,
-    private readonly baseUrl: string,
+    baseUrl: string,
     private readonly model: string
-  ) {}
+  ) {
+    this.baseUrl = baseUrl.replace(/\/+$/, '')
+  }
 
   async complete(systemPrompt: string, userPrompt: string): Promise<string> {
     const reply = await this.requestCompletion(systemPrompt, userPrompt)

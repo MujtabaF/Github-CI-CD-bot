@@ -19,9 +19,11 @@ inputs:
     required: false
     default: ''
   base-url:
-    description: Base URL for the LLM provider's OpenAI-compatible chat completions endpoint
+    description:
+      Base URL for the LLM provider's OpenAI-compatible chat completions
+      endpoint
     required: false
-    default: ''
+    default: https://generativelanguage.googleapis.com/v1beta/openai/
   ci-result:
     description: Result of the CI job (success, failure, cancelled or skipped)
     required: true

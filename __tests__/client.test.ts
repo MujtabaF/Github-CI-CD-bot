@@ -33,6 +33,19 @@ describe('client.ts', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
+  it('does not double the slash when baseUrl ends with one', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({ choices: [{ message: { content: 'hello' } }] })
+    )
+    const client = new HttpLLMClient('key', 'https://example.com/v1/', 'model')
+
+    await client.complete('system', 'user')
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'https://example.com/v1/chat/completions'
+    )
+  })
+
   it('retries once on a 429 then succeeds', async () => {
     fetchMock
       .mockResolvedValueOnce(jsonResponse({}, 429))
