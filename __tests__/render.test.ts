@@ -123,4 +123,35 @@ describe('render', () => {
       (body.match(/<\/details>/g) ?? []).length
     )
   })
+
+  it('does not let LLM text mention people', () => {
+    const body = render({
+      ciResult: 'success',
+      summary: { overview: 'Thanks @octocat', changes: [], reviewAreas: [] }
+    })
+
+    expect(body).toContain('Thanks @&#8203;octocat')
+    expect(body).not.toContain('@octocat')
+  })
+
+  it('does not let LLM text start a heading', () => {
+    const body = render({
+      ciResult: 'success',
+      summary: { overview: '## Looks great', changes: [], reviewAreas: [] }
+    })
+
+    expect(body).toContain('\\## Looks great')
+  })
+
+  it('shows an unknown failure category as Unknown', () => {
+    const body = render({
+      ciResult: 'failure',
+      failure: {
+        possibleCause: 'x',
+        category: 'weird' as unknown as FailureCategory
+      }
+    })
+
+    expect(body).toContain('**Error category:** Unknown')
+  })
 })

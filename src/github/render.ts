@@ -9,6 +9,8 @@ import type { PRSummary } from '../llm/summarizer.js'
 export interface FailureExplanation {
   failedStep?: string
   category?: FailureCategory
+  /** What the log actually shows, kept apart from the guess below. */
+  observed?: string
   possibleCause: string
   suggestions?: string[]
 }
@@ -128,7 +130,12 @@ function renderFailure(failure: FailureExplanation | null | undefined): string {
     parts.push(`**Failed step:** ${text(failure.failedStep)}`)
   }
   if (failure.category) {
-    parts.push(`**Error category:** ${CATEGORY_LABEL[failure.category]}`)
+    parts.push(
+      `**Error category:** ${CATEGORY_LABEL[failure.category] ?? 'Unknown'}`
+    )
+  }
+  if (failure.observed) {
+    parts.push(`**What the log shows:** ${text(failure.observed)}`)
   }
   parts.push(`**Possible cause:** ${text(failure.possibleCause)}`)
   if (failure.suggestions && failure.suggestions.length > 0) {
@@ -193,6 +200,8 @@ function text(value: string): string {
     .trim()
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
+    .replace(/\B@(?=\w)/g, '@&#8203;')
+    .replace(/^([#*+-])/, '\\$1')
 }
 
 /** Inline code, with backticks removed so the span cannot be broken out of. */
