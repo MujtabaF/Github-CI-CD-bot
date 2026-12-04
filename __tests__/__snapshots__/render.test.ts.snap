@@ -1,0 +1,100 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`render renders a PR with no summary 1`] = `
+"## 🤖 CI/CD Bot report
+
+**CI status:** ✅ Passed
+
+### Summary
+
+_No summary this run._
+
+---
+<sub>AI-generated. Verify before acting on it.</sub>"
+`;
+
+exports[`render renders a failing PR with a failure explanation 1`] = `
+"## 🤖 CI/CD Bot report
+
+**CI status:** ❌ Failed
+
+### Summary
+
+Adds token usage tracking to the API.
+
+**Changes**
+
+- New REST endpoint for usage records in \`src/api/usage.ts\`.
+- Request validation for the new endpoint.
+
+<details>
+<summary>Suggested review areas (2)</summary>
+
+- Input validation
+- Error handling
+
+</details>
+
+### Failure explanation
+
+**Failed step:** Install Dependencies
+
+**Error category:** Dependency resolution
+
+**Possible cause:** A required package version may be unavailable or incompatible.
+
+<details>
+<summary>Suggested investigation</summary>
+
+- Review the dependency lockfile.
+- Reproduce the failure locally.
+
+</details>
+
+---
+<sub>AI-generated. Verify before acting on it.</sub>"
+`;
+
+exports[`render renders a passing PR 1`] = `
+"## 🤖 CI/CD Bot report
+
+**CI status:** ✅ Passed
+
+### Summary
+
+Adds token usage tracking to the API.
+
+**Changes**
+
+- New REST endpoint for usage records in \`src/api/usage.ts\`.
+- Request validation for the new endpoint.
+
+<details>
+<summary>Suggested review areas (2)</summary>
+
+- Input validation
+- Error handling
+
+</details>
+
+### Review notes
+
+<details>
+<summary>1 note</summary>
+
+- **medium** \`src/api/usage.ts:42\`: The limit is never checked for negative numbers.
+
+</details>
+
+### Skipped files
+
+<details>
+<summary>1 file not sent to the LLM</summary>
+
+- \`package-lock.json\`: ignored path
+
+</details>
+
+---
+<sub>AI-generated. Verify before acting on it.</sub>"
+`;
