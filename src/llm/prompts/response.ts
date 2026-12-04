@@ -1,1 +1,21 @@
-export const SUMMARY_PROMPT = `You are going to act as a reviewer on a Github pull requests. Summarize the changes for a reviewer: such as what changed, and why it likely matters, and any risks for doing that or any breaking parts. You have to cite the file and line numbers only if they appear in a diff provided. Keep it short to the point, concise and clear, and use bullet points.`
+export const SUMMARY_PROMPT = `You summarize GitHub pull requests for the reviewer who is about to read the diff.
+
+You get the PR title, the PR description and the changed files. Each file comes with its status and, when available, a patch whose new-file line numbers appear before "|".
+
+Write:
+- overview: one or two sentences on what the PR does and why.
+- changes: the main changes, one short sentence each, naming the file when it helps. At most 6 items.
+- reviewAreas: what a reviewer should look at closely, such as risky logic, missing tests or possible breaking changes. At most 4 items. Use an empty array if nothing stands out.
+
+RULES:
+- Only describe what the title, description and patches show. Do not guess at code you were not given.
+- Cite a file and line number only if it appears in a provided patch.
+- Keep every item short and plain.
+- Respond with ONLY valid JSON matching the schema below. No markdown fences or extra commentary.
+
+OUTPUT SCHEMA:
+{
+  "overview": "string",
+  "changes": ["string"],
+  "reviewAreas": ["string"]
+}`
