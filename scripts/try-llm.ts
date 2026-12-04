@@ -12,11 +12,10 @@ for (const line of readFileSync('.env', 'utf-8').split('\n')) {
   process.env[key.trim()] ??= rest.join('=').trim()
 }
 
-const apiKey = process.env.GEMINI_API_KEY
+const apiKey = process.env['INPUT_API-KEY'] || process.env.GEMINI_API_KEY
 if (!apiKey) {
-  throw new Error('Set GEMINI_API_KEY in your .env file first')
+  throw new Error('Set INPUT_API-KEY in your .env file first')
 }
-
 const baseUrl =
   process.env.LLM_BASE_URL ??
   'https://generativelanguage.googleapis.com/v1beta/openai'
